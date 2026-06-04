@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekap Absensi Kelas X6 — SMA Bina Warga 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --border2: #21262d;
+    --text: #e6edf3;
+    --text-muted: #7d8590;
+    --text-dim: #484f58;
+    --green: #3fb950;
+    --green-bg: #12261e;
+    --yellow: #d29922;
+    --yellow-bg: #2b1e06;
+    --blue: #58a6ff;
+    --blue-bg: #0c1a2e;
+    --orange: #f0883e;
+    --orange-bg: #2b1400;
+    --red: #f85149;
+    --red-bg: #2c0b0e;
+    --gray: #8b949e;
+    --gray-bg: #1c2128;
+    --accent: #58a6ff;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+    text-align-last: left;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .school-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .school-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #1f6feb, #388bfd);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .school-info h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .school-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+  .chip.accent {
+    background: var(--blue-bg);
+    border-color: #1f4068;
+    color: var(--blue);
+  }
+
+  /* ── SEARCH SECTION ── */
+  .search-section {
+    padding: 20px 0 0;
+  }
+  .search-wrap {
+    position: relative;
+    max-width: 380px;
+  }
+  .search-wrap svg {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--text-dim);
+  }
+  #searchInput {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px 9px 36px;
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  #searchInput:focus { border-color: var(--blue); }
+  #searchInput::placeholder { color: var(--text-dim); }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    margin-top: 16px;
+    overflow-x: auto;
+    -ms-overflow-style: none; scrollbar-width: none;
+    border-bottom: 1px solid var(--border2);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+    font-weight: 600;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main { padding: 24px 32px; max-width: 1400px; margin: 0 auto; }
+
+  /* ── VIEWS ── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── STUDENT GRID ── */
+  .student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .student-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .student-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .student-card:hover {
+    border-color: var(--border);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .student-card:hover::before { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    letter-spacing: -0.5px;
+  }
+  .card-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .card-no {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* attendance rate bar */
+  .rate-bar-wrap {
+    margin-bottom: 12px;
+  }
+  .rate-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 11px;
+  }
+  .rate-label span:first-child { color: var(--text-muted); }
+  .rate-label span:last-child { font-family: 'DM Mono', monospace; font-weight: 500; }
+  .rate-bar {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .rate-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* mini stats */
+  .mini-stats {
+    display: flex;
+    gap: 4px;
+  }
+  .mini-stat {
+    flex: 1;
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+  .mini-stat-val {
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .mini-stat-lbl {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  /* ── DETAIL MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 16px;
+    overflow-y: auto;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 760px;
+    position: relative;
+    animation: modalIn 0.2s ease;
+    overflow: hidden;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-header {
+    padding: 20px 24px 0;
+    border-bottom: 1px solid var(--border2);
+    padding-bottom: 16px;
+  }
+  .modal-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .modal-student-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .modal-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .modal-name { font-size: 17px; font-weight: 700; color: var(--text); }
+  .modal-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .close-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 32px; height: 32px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: color 0.15s, background 0.15s;
+    flex-shrink: 0;
+  }
+  .close-btn:hover { color: var(--text); background: var(--border); }
+
+  /* ── MONTH TABS in modal ── */
+  .modal-tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -ms-overflow-style: none; scrollbar-width: none;
+    margin-top: 14px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .modal-tabs::-webkit-scrollbar { display: none; }
+  .modal-tab {
+    padding: 8px 14px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    margin-bottom: -1px;
+  }
+  .modal-tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+  .modal-tab:hover { color: var(--text); }
+
+  /* ── MODAL BODY ── */
+  .modal-body { padding: 20px 24px; }
+
+  /* Summary bar */
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .sum-stat {
+    border-radius: var(--radius);
+    padding: 10px;
+    text-align: center;
+  }
+  .sum-val {
+    font-size: 22px;
+    font-weight: 800;
+    font-family: 'DM Mono', monospace;
+    line-height: 1;
+  }
+  .sum-lbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 4px;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  /* Calendar grid */
+  .cal-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+  }
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .cal-day-header {
+    text-align: center;
+    font-size: 10px;
+    color: var(--text-dim);
+    font-weight: 600;
+    padding: 4px 0;
+    letter-spacing: 0.5px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    position: relative;
+    cursor: default;
+    transition: transform 0.1s;
+  }
+  .cal-day:hover { transform: scale(1.1); z-index: 2; }
+  .cal-day-num {
+    position: absolute;
+    top: 3px; left: 4px;
+    font-size: 8px;
+    opacity: 0.5;
+    font-weight: 400;
+  }
+  .cal-empty { background: transparent; }
+  .cal-H { background: var(--green-bg); color: var(--green); border: 1px solid #1a4429; }
+  .cal-T { background: var(--yellow-bg); color: var(--yellow); border: 1px solid #3d2a00; }
+  .cal-S { background: var(--blue-bg); color: var(--blue); border: 1px solid #1a3a5e; }
+  .cal-I { background: #1e1a2e; color: #a78bfa; border: 1px solid #2d2350; }
+  .cal-A { background: var(--red-bg); color: var(--red); border: 1px solid #4a1218; }
+  .cal-L { background: var(--gray-bg); color: var(--text-dim); border: 1px solid var(--border2); }
+  .cal-dot { font-size: 14px; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    border-top: 1px solid var(--border2);
+    margin-top: 4px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 3px;
+  }
+
+  /* Monthly summary in modal */
+  .month-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .month-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    border: 1px solid var(--border2);
+  }
+  .month-name { font-size: 12px; color: var(--text-muted); width: 70px; flex-shrink: 0; }
+  .month-bars { flex: 1; display: flex; gap: 4px; align-items: center; }
+  .month-badge {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* ── RANKING VIEW ── */
+  .ranking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .rank-sort-btns {
+    display: flex;
+    gap: 6px;
+  }
+  .rank-sort-btn {
+    padding: 6px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .rank-sort-btn.active { background: var(--blue-bg); border-color: #1f4068; color: var(--blue); }
+
+  .rank-list { display: flex; flex-direction: column; gap: 6px; }
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .rank-item:hover { border-color: var(--border); }
+  .rank-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    width: 28px;
+    flex-shrink: 0;
+    color: var(--text-dim);
+  }
+  .rank-num.top1 { color: #ffd700; }
+  .rank-num.top2 { color: #c0c0c0; }
+  .rank-num.top3 { color: #cd7f32; }
+  .rank-avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .rank-name { flex: 1; font-size: 13px; font-weight: 500; }
+  .rank-pct { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700; }
+  .rank-bar-bg {
+    width: 100px;
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .rank-bar-fill { height: 100%; border-radius: 2px; }
+
+  /* ── STATS OVERVIEW ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
+  .stat-card-val {
+    font-size: 32px;
+    font-weight: 800;
+    font-family: 'DM Mono', monospace;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-card-lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .stat-card-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .bar-chart { }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .bar-label { width: 100px; font-size: 11px; color: var(--text-muted); flex-shrink: 0; font-weight: 500; }
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.8s cubic-bezier(.4,0,.2,1); }
+  .bar-val {
+    width: 40px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-muted);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* RESULTS HEADING */
+  .results-info {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .results-info span { color: var(--text); font-weight: 600; }
+
+  /* ── ATTENDANCE COLORS ── */
+  .c-H { color: var(--green); }
+  .c-T { color: var(--yellow); }
+  .c-S { color: var(--blue); }
+  .c-I { color: #a78bfa; }
+  .c-A { color: var(--red); }
+  .c-L { color: var(--text-dim); }
+
+  .bg-H { background: var(--green-bg); }
+  .bg-T { background: var(--yellow-bg); }
+  .bg-S { background: var(--blue-bg); }
+  .bg-I { background: #1e1a2e; }
+  .bg-A { background: var(--red-bg); }
+  .bg-L { background: var(--gray-bg); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .main, .header { padding-left: 16px; padding-right: 16px; }
+    .summary-stats { grid-template-columns: repeat(3, 1fr); }
+    .summary-stats .sum-stat:nth-child(4),
+    .summary-stats .sum-stat:nth-child(5) { grid-column: span 1; }
+    .month-summary-grid { grid-template-columns: 1fr; }
+    .rank-bar-bg { display: none; }
+    .student-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── TEXT ALIGNMENT OVERRIDES ── */
+  /* Elemen yang harus tetap center */
+  .mini-stat, .sum-stat, .cal-day,
+  .cal-day-header, .rank-num, .rank-pct { text-align: center; }
+
+  /* Elemen single-line / navigasi → left */
+  .tab-btn, .modal-tab, .chip, .card-no, .rank-sort-btn,
+  .bar-label, .bar-val, .month-name, .legend-item,
+  .school-info h1, .school-info p,
+  .stat-card-val, .sum-val { text-align: left; }
+
+  /* Elemen deskriptif multi-baris → justify */
+  .card-name, .stat-card-lbl, .stat-card-sub,
+  .modal-name, .modal-sub, .results-info,
+  .rank-name { text-align: justify; text-align-last: left; }
+
+  /* SVG inside tab buttons shouldn't capture clicks */
+  .tab-btn svg { pointer-events: none; }
+
+  /* ── LEGEND BAR ── */
+  .legend-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 12px;
+    border-top: 1px solid var(--border2);
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .legend-bar-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+  .legend-bar-items {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: left;
+  }
+  .legend-bar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .legend-bar-code {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .legend-bar-sep {
+    width: 1px;
+    height: 12px;
+    background: var(--border2);
+    flex-shrink: 0;
+  }
+
+  /* ── TABEL ABSENSI VIEW ── */
+  .tbl-month-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .tbl-month-tabs-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-dim);
+    margin-right: 4px;
+  }
+  .tbl-month-btn {
+    padding: 5px 13px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .tbl-month-btn:hover { color: var(--text); }
+  .tbl-month-btn.active { background: var(--blue-bg); border-color: #1f4068; color: var(--blue); font-weight: 600; }
+
+  .tbl-outer {
+    overflow-x: auto;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    -webkit-overflow-scrolling: touch;
+  }
+  .att-table {
+    border-collapse: collapse;
+    font-size: 11px;
+    min-width: max-content;
+    width: 100%;
+  }
+  .att-table th, .att-table td {
+    border-right: 1px solid var(--border2);
+    border-bottom: 1px solid var(--border2);
+    padding: 0;
+  }
+  /* sticky No column */
+  .att-table .t-no {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--surface2);
+    width: 32px;
+    min-width: 32px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    border-right: 1px solid var(--border);
+  }
+  /* sticky Name column */
+  .att-table .t-name {
+    position: sticky;
+    left: 32px;
+    z-index: 4;
+    background: var(--surface);
+    width: 178px;
+    min-width: 178px;
+    border-right: 2px solid var(--border);
+    cursor: pointer;
+  }
+  .att-table .t-name:hover { background: var(--surface2); }
+  .t-name-inner {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 8px;
+    height: 30px;
+  }
+  .t-avatar {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px;
+    font-weight: 800;
+    flex-shrink: 0;
+    letter-spacing: -0.5px;
+  }
+  .t-name-inner span {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text);
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* date header cells */
+  .att-table .t-date {
+    width: 26px; min-width: 26px;
+    text-align: center;
+    padding: 0;
+  }
+  .att-table .t-date-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    gap: 1px;
+  }
+  .att-table .t-date-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1;
+  }
+  .att-table .t-dow {
+    font-size: 8px;
+    color: var(--text-dim);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    line-height: 1;
+  }
+  /* weekend columns */
+  .att-table .t-weekend-hdr .t-date-num { color: var(--text-dim); }
+  .att-table .t-weekend-hdr .t-dow { color: var(--border); }
+  /* data cell */
+  .att-table .t-cell {
+    width: 26px; min-width: 26px;
+    text-align: center;
+    height: 30px;
+  }
+  .t-cell span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    display: block;
+    line-height: 30px;
+  }
+  .att-table .t-cell-weekend { background: rgba(255,255,255,0.015) !important; }
+  /* summary header */
+  .att-table .t-sum-hdr {
+    width: 34px; min-width: 34px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    height: 36px;
+    border-left: 2px solid var(--border);
+  }
+  /* summary data cell */
+  .att-table .t-sum {
+    width: 34px; min-width: 34px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    height: 30px;
+    border-left: 2px solid var(--border2);
+    line-height: 30px;
+  }
+  /* top-left corner header cells */
+  .att-table .t-hdr-corner {
+    background: var(--surface2);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    text-align: center;
+    height: 36px;
+    vertical-align: middle;
+  }
+  /* group span headers */
+  .att-table .t-span-hdr {
+    background: var(--surface2);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    text-align: center;
+    height: 20px;
+    padding: 0 6px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .att-table .t-span-rekap {
+    border-left: 2px solid var(--border);
+  }
+  /* zebra rows */
+  .att-table tbody tr:nth-child(even) .t-no,
+  .att-table tbody tr:nth-child(even) .t-name { background: var(--bg); }
+  .att-table tbody tr:hover .t-no,
+  .att-table tbody tr:hover .t-name { background: var(--blue-bg) !important; }
+  .att-table tbody tr:hover .t-name span { color: var(--blue); }
+  .att-table .t-no { text-align: left !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="school-badge">
+      <div class="school-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div class="school-info">
+        <h1>Rekap Absensi Kelas X6</h1>
+        <p>SMA Bina Warga 1 &nbsp;·&nbsp; TP. 2025/2026 &nbsp;·&nbsp; Wali Kelas: M. Wahyu Ibrahim</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="chip">34 Siswa</span>
+      <span class="chip accent">Okt 2025 – Mei 2026</span>
+    </div>
+  </div>
+  <div class="search-section">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Cari nama siswa…">
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchView('cards')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:5px"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Semua Siswa
+    </button>
+    <button class="tab-btn" onclick="switchView('ranking')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:5px"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Ranking Kehadiran
+    </button>
+    <button class="tab-btn" onclick="switchView('overview')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:5px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Statistik Kelas
+    </button>
+    <button class="tab-btn" onclick="switchView('table')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Tabel Absensi
+    </button>
+  </nav>
+  <div class="legend-bar">
+    <span class="legend-bar-title">Keterangan</span>
+    <div class="legend-bar-items">
+      <div class="legend-bar-item">
+        <div class="legend-bar-dot" style="background:#3fb950"></div>
+        <span class="legend-bar-code" style="color:#3fb950">H</span>
+        <span>Hadir</span>
+      </div>
+      <div class="legend-bar-sep"></div>
+      <div class="legend-bar-item">
+        <div class="legend-bar-dot" style="background:#d29922"></div>
+        <span class="legend-bar-code" style="color:#d29922">T</span>
+        <span>Terlambat</span>
+      </div>
+      <div class="legend-bar-sep"></div>
+      <div class="legend-bar-item">
+        <div class="legend-bar-dot" style="background:#58a6ff"></div>
+        <span class="legend-bar-code" style="color:#58a6ff">S</span>
+        <span>Sakit</span>
+      </div>
+      <div class="legend-bar-sep"></div>
+      <div class="legend-bar-item">
+        <div class="legend-bar-dot" style="background:#a78bfa"></div>
+        <span class="legend-bar-code" style="color:#a78bfa">I</span>
+        <span>Izin</span>
+      </div>
+      <div class="legend-bar-sep"></div>
+      <div class="legend-bar-item">
+        <div class="legend-bar-dot" style="background:#f85149"></div>
+        <span class="legend-bar-code" style="color:#f85149">A</span>
+        <span>Alpa</span>
+      </div>
+      <div class="legend-bar-sep"></div>
+      <div class="legend-bar-item">
+        <div class="legend-bar-dot" style="background:#484f58"></div>
+        <span class="legend-bar-code" style="color:#8b949e">L</span>
+        <span>Libur</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ── CARDS VIEW ── -->
+  <div class="view active" id="view-cards">
+    <p class="results-info" id="resultsInfo"></p>
+    <div class="student-grid" id="studentGrid"></div>
+  </div>
+
+  <!-- ── RANKING VIEW ── -->
+  <div class="view" id="view-ranking">
+    <div class="ranking-header">
+      <h2 style="font-size:15px;font-weight:700;color:var(--text)">Ranking Kehadiran Siswa</h2>
+      <div class="rank-sort-btns">
+        <button class="rank-sort-btn active" onclick="setRankSort('hadir')" id="sortHadir">Terbanyak Hadir</button>
+        <button class="rank-sort-btn" onclick="setRankSort('alpa')" id="sortAlpa">Terbanyak Alpa</button>
+        <button class="rank-sort-btn" onclick="setRankSort('terlambat')" id="sortTerlambat">Terbanyak Terlambat</button>
+      </div>
+    </div>
+    <div class="rank-list" id="rankList"></div>
+  </div>
+
+  <!-- ── OVERVIEW VIEW ── -->
+  <div class="view" id="view-overview">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;" id="chartGridWrap">
+      <div style="background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:16px;">
+        <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:14px;">Kehadiran per Bulan (Rata-rata)</div>
+        <div class="bar-chart" id="monthChart"></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:16px;">
+        <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:14px;">Distribusi Status Kehadiran</div>
+        <div id="pieChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TABLE VIEW ── -->
+  <div class="view" id="view-table">
+    <div class="tbl-month-tabs" id="tblMonthTabs"></div>
+    <div class="tbl-outer">
+      <table class="att-table" id="attTable"></table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-header-top">
+        <div class="modal-student-info">
+          <div class="modal-avatar" id="mAvatar"></div>
+          <div>
+            <div class="modal-name" id="mName"></div>
+            <div class="modal-sub" id="mSub"></div>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeModalDirect()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-tabs" id="modalTabs"></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"students":[{"no":1,"nama":"Abu Muhammad Thalhah"},{"no":2,"nama":"Aldino Septiansyah"},{"no":3,"nama":"Alia Andina Shabirah Ali"},{"no":4,"nama":"Attal Syahdabindo"},{"no":5,"nama":"Faris Fadlullah"},{"no":6,"nama":"Gabriel Mailandri R"},{"no":7,"nama":"Hilwana Rayya Ramadhani"},{"no":8,"nama":"Jesika Al-Fitria"},{"no":9,"nama":"Kanza Putri Navisyah"},{"no":10,"nama":"Keisya Andriani"},{"no":11,"nama":"M. Aditya Prasetyo"},{"no":12,"nama":"M. Fakhri Alfarizi"},{"no":13,"nama":"M. Farhan Attalla"},{"no":14,"nama":"M. Okta Reansyah"},{"no":15,"nama":"M. Raffa Dimas Syahputra"},{"no":16,"nama":"mariska abelia"},{"no":17,"nama":"MUHAMMAD DANISH ALVARO"},{"no":18,"nama":"Muhammad Ramadhan"},{"no":19,"nama":"Muhammad Reffan Mahesa"},{"no":20,"nama":"Muthia Khairunnisa"},{"no":21,"nama":"Nabila syabannia"},{"no":22,"nama":"Nazwa Syaqila Putri"},{"no":23,"nama":"Nia Nursifa Zakia"},{"no":24,"nama":"Olivia Syafa Maulia"},{"no":25,"nama":"RAFA DIANSYAH"},{"no":26,"nama":"Raihana Safa Qonita"},{"no":27,"nama":"RHASYA ADNAN SAVERO IRAWAN"},{"no":28,"nama":"Ririn Maretha Anggraini"},{"no":29,"nama":"sarinah"},{"no":30,"nama":"Siti Nur Qomaria"},{"no":31,"nama":"Syafira Rahmadani"},{"no":32,"nama":"Tri Juansyah"},{"no":33,"nama":"Yustariani Putri"},{"no":34,"nama":"Zabrina Salsabila"}],"monthly":{"Okt 2025":{"Abu Muhammad Thalhah":{"daily":["T","T","T","H","L","H","T","H","S","H","T","L","T","H","H","T","T","T","L","T","T","T","I","H","T","L","T","H","H","H","T"],"H":10,"T":15,"S":1,"I":1,"A":0},"Aldino Septiansyah":{"daily":["T","T","S","H","L","H","T","H","H","S","H","L","H","H","H","H","H","H","L","T","H","I","S","H","S","L","H","H","H","H","H"],"H":18,"T":4,"S":4,"I":1,"A":0},"Alia Andina Shabirah Ali":{"daily":["H","H","H","H","L","T","H","H","H","H","H","L","T","T","H","H","H","H","L","H","H","H","T","H","H","L","S","T","H","S","H"],"H":20,"T":5,"S":2,"I":0,"A":0},"Attal Syahdabindo":{"daily":["T","T","H","H","L","S","S","H","S","S","S","L","T","H","H","H","H","H","L","S","S","T","I","H","H","L","H","A","H","H","H"],"H":14,"T":4,"S":7,"I":1,"A":1},"Faris Fadlullah":{"daily":["H","S","H","H","L","H","H","H","H","S","H","L","H","H","H","H","H","H","L","I","H","H","T","S","H","L","H","H","A","H","H"],"H":21,"T":1,"S":3,"I":1,"A":1},"Gabriel Mailandri R":{"daily":["H","H","H","T","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","T","T","H","L","H","H","H","H","H"],"H":24,"T":3,"S":0,"I":0,"A":0},"Hilwana Rayya Ramadhani":{"daily":["H","T","S","T","L","H","T","H","T","H","T","L","H","T","H","T","H","H","L","T","T","H","H","I","I","L","H","H","H","H","H"],"H":15,"T":9,"S":1,"I":2,"A":0},"Jesika Al-Fitria":{"daily":["S","H","H","H","L","H","S","H","H","S","S","L","S","T","T","H","H","H","L","H","H","H","T","H","H","L","H","H","H","H","H"],"H":19,"T":3,"S":5,"I":0,"A":0},"Kanza Putri Navisyah":{"daily":["H","H","S","H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","T","H","H","L","H","H","H","H","H"],"H":25,"T":1,"S":1,"I":0,"A":0},"Keisya Andriani":{"daily":["H","H","H","H","L","H","H","H","H","H","H","L","T","H","H","H","H","H","L","H","H","H","T","H","H","L","H","H","H","H","H"],"H":25,"T":2,"S":0,"I":0,"A":0},"M. Aditya Prasetyo":{"daily":["H","H","H","H","L","T","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H"],"H":25,"T":2,"S":0,"I":0,"A":0},"M. Fakhri Alfarizi":{"daily":["T","T","T","H","L","H","H","H","H","H","H","L","H","H","H","T","H","H","L","T","T","T","I","H","H","L","T","T","T","H","H"],"H":16,"T":10,"S":0,"I":1,"A":0},"M. Farhan Attalla":{"daily":["H","T","H","H","L","H","H","T","H","H","H","L","H","H","T","H","H","T","L","H","S","H","I","H","H","L","H","T","H","H","H"],"H":20,"T":5,"S":1,"I":1,"A":0},"M. Okta Reansyah":{"daily":["H","H","H","H","L","T","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","T","I","H","H","L","H","H","H","H","H"],"H":24,"T":2,"S":0,"I":1,"A":0},"M. Raffa Dimas Syahputra":{"daily":["H","H","H","H","L","H","H","H","H","H","H","L","H","H","T","T","H","H","L","H","H","H","S","H","H","L","H","T","H","H","H"],"H":23,"T":3,"S":1,"I":0,"A":0},"mariska abelia":{"daily":["H","H","H","H","L","H","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","H","T","H","H","L","H","T","H","H","H"],"H":24,"T":3,"S":0,"I":0,"A":0},"MUHAMMAD DANISH ALVARO":{"daily":["H","S","H","S","L","H","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","H","T","H","T","L","H","H","T","H","H"],"H":21,"T":4,"S":2,"I":0,"A":0},"Muhammad Ramadhan":{"daily":["H","T","T","H","L","H","T","T","T","T","S","L","H","H","T","T","T","T","L","T","S","T","I","H","T","L","H","T","T","H","S"],"H":8,"T":15,"S":3,"I":1,"A":0},"Muhammad Reffan Mahesa":{"daily":["H","H","T","H","L","T","H","H","H","T","H","L","H","T","T","T","H","H","L","H","H","H","T","T","H","L","H","H","H","H","H"],"H":19,"T":8,"S":0,"I":0,"A":0},"Muthia Khairunnisa":{"daily":["H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","T","H","H","L","H","H","H","H","H"],"H":26,"T":1,"S":0,"I":0,"A":0},"Nabila syabannia":{"daily":["H","H","H","S","L","S","S","S","H","H","H","L","H","H","H","H","H","H","L","S","H","H","S","H","H","L","H","T","H","H","S"],"H":19,"T":1,"S":7,"I":0,"A":0},"Nazwa Syaqila Putri":{"daily":["H","H","H","S","L","S","H","S","H","H","H","L","H","H","H","H","H","H","L","H","H","H","T","H","I","L","H","H","H","H","I"],"H":21,"T":1,"S":3,"I":2,"A":0},"Nia Nursifa Zakia":{"daily":["H","H","T","H","L","T","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","T","H","H","L","H","H","H","H","H"],"H":24,"T":3,"S":0,"I":0,"A":0},"Olivia Syafa Maulia":{"daily":["H","S","S","T","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","T","H","H","L","H","H","H","H","H"],"H":23,"T":2,"S":2,"I":0,"A":0},"RAFA DIANSYAH":{"daily":["H","H","H","H","L","T","H","I","I","I","I","L","H","H","H","H","H","H","L","H","H","H","S","S","H","L","H","H","H","H","H"],"H":20,"T":1,"S":2,"I":4,"A":0},"Raihana Safa Qonita":{"daily":["S","T","T","S","L","H","H","I","S","S","S","L","T","T","T","T","T","H","L","H","H","S","S","S","S","L","A","A","H","H","S"],"H":7,"T":7,"S":10,"I":1,"A":2},"RHASYA ADNAN SAVERO IRAWAN":{"daily":["I","I","I","I","L","T","H","H","H","S","S","L","H","H","H","H","H","H","L","S","I","S","I","I","I","L","H","H","H","H","H"],"H":14,"T":1,"S":4,"I":8,"A":0},"Ririn Maretha Anggraini":{"daily":["H","T","T","H","L","T","T","T","T","T","T","L","T","T","H","T","H","T","L","H","S","H","I","T","H","L","T","T","T","H","H"],"H":9,"T":16,"S":1,"I":1,"A":0},"sarinah":{"daily":["H","H","H","S","L","H","S","H","H","H","S","L","H","H","H","H","H","H","L","H","H","H","T","H","S","L","S","S","S","H","S"],"H":18,"T":1,"S":8,"I":0,"A":0},"Siti Nur Qomaria":{"daily":["H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","T","H","H","L","H","H","H","H","H"],"H":26,"T":1,"S":0,"I":0,"A":0},"Syafira Rahmadani":{"daily":["T","H","S","S","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","T","H","T","L","H","T","H","H","H"],"H":20,"T":5,"S":2,"I":0,"A":0},"Tri Juansyah":{"daily":["S","S","S","S","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H"],"H":23,"T":0,"S":4,"I":0,"A":0},"Yustariani Putri":{"daily":["H","H","S","H","L","T","H","S","H","H","H","L","H","H","H","T","H","H","L","T","H","T","T","H","H","L","H","T","H","T","H"],"H":18,"T":7,"S":2,"I":0,"A":0},"Zabrina Salsabila":{"daily":["H","S","S","S","L","H","T","H","H","H","T","L","H","H","H","T","H","H","L","H","H","H","T","I","H","L","H","T","H","H","H"],"H":18,"T":5,"S":3,"I":1,"A":0}},"Nov 2025":{"Abu Muhammad Thalhah":{"daily":["H","L","H","H","T","H","S","H","L","T","H","H","T","T","T","L","T","T","T","T","H","T","L","H","T","T","H","H","S","L",""],"H":11,"T":12,"S":2,"I":0,"A":0},"Aldino Septiansyah":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","H","H","H","L","H","T","H","H","H","S","L","H","T","S","H","H","H","L",""],"H":20,"T":3,"S":2,"I":0,"A":0},"Alia Andina Shabirah Ali":{"daily":["H","L","H","H","H","S","H","H","L","T","S","S","S","T","H","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":18,"T":3,"S":4,"I":0,"A":0},"Attal Syahdabindo":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","H","H","H","L","H","T","S","H","H","H","L","H","H","H","H","H","H","L",""],"H":22,"T":2,"S":1,"I":0,"A":0},"Faris Fadlullah":{"daily":["H","L","S","H","H","H","H","H","L","T","I","H","H","H","T","L","H","T","H","H","H","S","L","H","H","H","H","H","H","L",""],"H":19,"T":3,"S":2,"I":1,"A":0},"Gabriel Mailandri R":{"daily":["H","L","H","H","H","H","H","S","L","S","H","T","H","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":22,"T":1,"S":2,"I":0,"A":0},"Hilwana Rayya Ramadhani":{"daily":["H","L","H","H","H","H","H","T","L","T","H","H","H","H","H","L","H","T","H","H","H","H","L","H","T","H","H","H","H","L",""],"H":21,"T":4,"S":0,"I":0,"A":0},"Jesika Al-Fitria":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":24,"T":1,"S":0,"I":0,"A":0},"Kanza Putri Navisyah":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":23,"T":2,"S":0,"I":0,"A":0},"Keisya Andriani":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","H","I","H","H","L",""],"H":22,"T":2,"S":0,"I":1,"A":0},"M. Aditya Prasetyo":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","H","H","H","L","H","T","T","H","H","H","L","H","H","H","H","H","H","L",""],"H":22,"T":3,"S":0,"I":0,"A":0},"M. Fakhri Alfarizi":{"daily":["T","L","H","T","T","H","H","H","L","T","T","T","T","T","H","L","T","I","T","T","T","T","L","T","T","H","H","H","H","L",""],"H":9,"T":15,"S":0,"I":1,"A":0},"M. Farhan Attalla":{"daily":["H","L","T","H","T","H","H","T","L","T","H","T","T","T","S","L","T","T","T","T","H","T","L","H","S","H","H","H","H","L",""],"H":11,"T":12,"S":2,"I":0,"A":0},"M. Okta Reansyah":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","T","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":23,"T":2,"S":0,"I":0,"A":0},"M. Raffa Dimas Syahputra":{"daily":["S","L","S","H","H","H","H","H","L","S","H","T","H","H","H","L","H","I","H","T","H","H","L","H","H","H","H","H","H","L",""],"H":19,"T":2,"S":3,"I":1,"A":0},"mariska abelia":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":23,"T":2,"S":0,"I":0,"A":0},"MUHAMMAD DANISH ALVARO":{"daily":["H","L","H","H","H","H","H","H","L","I","H","T","H","H","T","L","T","T","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":20,"T":4,"S":0,"I":1,"A":0},"Muhammad Ramadhan":{"daily":["H","L","H","T","T","T","H","T","L","T","T","S","T","T","S","L","T","T","T","T","T","T","L","A","T","H","T","H","H","L",""],"H":6,"T":16,"S":2,"I":0,"A":1},"Muhammad Reffan Mahesa":{"daily":["S","L","H","H","T","T","H","H","L","T","T","T","H","H","H","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":18,"T":6,"S":1,"I":0,"A":0},"Muthia Khairunnisa":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":23,"T":2,"S":0,"I":0,"A":0},"Nabila syabannia":{"daily":["H","L","H","H","S","H","H","S","L","S","H","H","H","H","H","L","H","I","H","H","H","S","L","H","H","H","H","H","H","L",""],"H":20,"T":0,"S":4,"I":1,"A":0},"Nazwa Syaqila Putri":{"daily":["I","L","I","H","H","H","H","H","L","T","H","H","H","H","H","L","H","T","H","H","H","S","L","H","H","H","H","H","H","L",""],"H":20,"T":2,"S":1,"I":2,"A":0},"Nia Nursifa Zakia":{"daily":["H","L","H","H","H","H","H","H","L","S","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":23,"T":1,"S":1,"I":0,"A":0},"Olivia Syafa Maulia":{"daily":["H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":24,"T":1,"S":0,"I":0,"A":0},"RAFA DIANSYAH":{"daily":["H","L","H","H","H","H","H","H","L","T","H","H","H","H","S","L","H","I","H","H","S","H","L","H","T","S","H","H","H","L",""],"H":19,"T":2,"S":3,"I":1,"A":0},"Raihana Safa Qonita":{"daily":["H","L","I","H","I","A","H","H","L","T","S","T","I","H","H","L","H","H","H","H","H","H","L","H","H","S","S","H","H","L",""],"H":16,"T":2,"S":3,"I":3,"A":1},"RHASYA ADNAN SAVERO IRAWAN":{"daily":["H","L","H","H","H","H","H","S","L","S","H","H","H","H","H","L","H","T","H","H","H","H","L","H","H","S","H","H","H","L",""],"H":21,"T":1,"S":3,"I":0,"A":0},"Ririn Maretha Anggraini":{"daily":["H","L","T","T","T","H","T","H","L","T","H","T","H","I","H","L","H","T","H","H","H","H","L","H","T","H","T","H","H","L",""],"H":15,"T":9,"S":0,"I":1,"A":0},"sarinah":{"daily":["T","L","H","T","H","H","I","I","L","T","T","H","H","H","H","L","H","T","T","H","H","H","L","H","H","H","T","H","H","L",""],"H":16,"T":7,"S":0,"I":2,"A":0},"Siti Nur Qomaria":{"daily":["H","L","H","H","H","H","H","H","L","T","H","T","H","H","H","L","H","T","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":22,"T":3,"S":0,"I":0,"A":0},"Syafira Rahmadani":{"daily":["H","L","H","H","T","H","H","H","L","T","H","T","T","H","H","L","H","T","T","H","H","H","L","H","H","H","H","H","H","L",""],"H":19,"T":6,"S":0,"I":0,"A":0},"Tri Juansyah":{"daily":["H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L","H","H","H","H","H","H","L",""],"H":25,"T":0,"S":0,"I":0,"A":0},"Yustariani Putri":{"daily":["H","L","I","H","H","H","H","T","L","T","H","T","H","H","H","L","H","T","H","S","H","H","L","T","H","H","H","H","H","L",""],"H":18,"T":5,"S":1,"I":1,"A":0},"Zabrina Salsabila":{"daily":["H","L","H","H","H","H","H","T","L","T","T","H","H","H","H","L","H","T","H","H","T","H","L","I","H","H","H","H","H","L",""],"H":19,"T":5,"S":0,"I":1,"A":0}},"Des 2025":{"Abu Muhammad Thalhah":{"daily":["T","T","T","T","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":2,"T":5,"S":0,"I":0,"A":20},"Aldino Septiansyah":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":2,"S":0,"I":0,"A":17},"Alia Andina Shabirah Ali":{"daily":["H","T","H","H","H","T","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":3,"S":0,"I":0,"A":17},"Attal Syahdabindo":{"daily":["A","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":5,"T":0,"S":0,"I":0,"A":22},"Faris Fadlullah":{"daily":["H","H","T","T","T","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":5,"T":3,"S":0,"I":0,"A":19},"Gabriel Mailandri R":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":9,"T":1,"S":0,"I":0,"A":17},"Hilwana Rayya Ramadhani":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":2,"S":0,"I":0,"A":18},"Jesika Al-Fitria":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":10,"T":0,"S":0,"I":0,"A":17},"Kanza Putri Navisyah":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":9,"T":0,"S":0,"I":0,"A":18},"Keisya Andriani":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":10,"T":0,"S":0,"I":0,"A":17},"M. Aditya Prasetyo":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":2,"S":0,"I":0,"A":19},"M. Fakhri Alfarizi":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":2,"S":0,"I":0,"A":18},"M. Farhan Attalla":{"daily":["T","T","H","T","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":3,"T":5,"S":0,"I":0,"A":19},"M. Okta Reansyah":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":1,"S":0,"I":0,"A":18},"M. Raffa Dimas Syahputra":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":0,"S":0,"I":0,"A":19},"mariska abelia":{"daily":["T","T","T","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":4,"T":6,"S":0,"I":0,"A":17},"MUHAMMAD DANISH ALVARO":{"daily":["T","H","T","T","H","T","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":3,"T":4,"S":0,"I":0,"A":20},"Muhammad Ramadhan":{"daily":["H","H","H","T","H","T","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":3,"S":0,"I":0,"A":18},"Muhammad Reffan Mahesa":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":3,"S":0,"I":0,"A":18},"Muthia Khairunnisa":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":2,"S":0,"I":0,"A":17},"Nabila syabannia":{"daily":["T","T","H","T","T","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":4,"T":5,"S":0,"I":0,"A":18},"Nazwa Syaqila Putri":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":1,"S":0,"I":0,"A":18},"Nia Nursifa Zakia":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":9,"T":1,"S":0,"I":0,"A":17},"Olivia Syafa Maulia":{"daily":["H","H","H","H","T","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":9,"T":1,"S":0,"I":0,"A":17},"RAFA DIANSYAH":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":9,"T":0,"S":0,"I":0,"A":18},"Raihana Safa Qonita":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":0,"S":0,"I":0,"A":19},"RHASYA ADNAN SAVERO IRAWAN":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":9,"T":1,"S":0,"I":0,"A":17},"Ririn Maretha Anggraini":{"daily":["T","H","T","T","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":3,"T":4,"S":0,"I":0,"A":20},"sarinah":{"daily":["T","T","T","T","T","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":2,"T":8,"S":0,"I":0,"A":17},"Siti Nur Qomaria":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":10,"T":0,"S":0,"I":0,"A":17},"Syafira Rahmadani":{"daily":["H","H","H","T","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":3,"S":0,"I":0,"A":17},"Tri Juansyah":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":10,"T":0,"S":0,"I":0,"A":17},"Yustariani Putri":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":2,"S":0,"I":0,"A":18},"Zabrina Salsabila":{"daily":["H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":3,"S":0,"I":0,"A":17}},"Jan 2026":{"Abu Muhammad Thalhah":{"daily":["L","L","L","L","T","H","H","T","T","T","L","T","H","T","H","L","L","L","T","H","T","H","H","S","L","H","H","T","H","H","H"],"H":12,"T":9,"S":1,"I":0,"A":0},"Aldino Septiansyah":{"daily":["L","L","L","L","H","H","H","T","T","S","L","S","H","H","H","L","L","L","T","H","H","S","H","S","L","S","S","S","S","S","H"],"H":10,"T":3,"S":9,"I":0,"A":0},"Alia Andina Shabirah Ali":{"daily":["L","L","L","L","H","H","H","T","H","H","L","H","H","H","H","L","L","L","T","H","H","H","H","H","L","H","H","H","H","H","H"],"H":20,"T":2,"S":0,"I":0,"A":0},"Attal Syahdabindo":{"daily":["L","L","L","L","I","H","H","H","T","T","L","S","H","H","H","L","L","L","H","H","H","H","H","S","L","H","H","T","H","H","H"],"H":16,"T":3,"S":2,"I":1,"A":0},"Faris Fadlullah":{"daily":["L","L","L","L","H","T","T","T","I","I","L","I","S","H","H","L","L","L","T","H","H","H","H","S","L","H","H","H","H","S","H"],"H":12,"T":4,"S":3,"I":3,"A":0},"Gabriel Mailandri R":{"daily":["L","L","L","L","H","H","H","H","T","T","L","S","H","H","H","L","L","L","H","H","H","H","H","H","L","S","H","H","H","H","H"],"H":18,"T":2,"S":2,"I":0,"A":0},"Hilwana Rayya Ramadhani":{"daily":["L","L","L","L","H","H","H","H","H","H","L","H","H","H","H","L","L","L","H","H","H","H","H","H","L","H","H","H","H","H","H"],"H":22,"T":0,"S":0,"I":0,"A":0},"Jesika Al-Fitria":{"daily":["L","L","L","L","H","H","H","H","I","H","L","H","H","H","H","L","L","L","T","H","H","H","H","H","L","H","S","H","H","H","H"],"H":19,"T":1,"S":1,"I":1,"A":0},"Kanza Putri Navisyah":{"daily":["L","L","L","L","H","H","H","H","T","H","L","H","H","H","H","L","L","L","H","H","H","H","H","H","L","H","H","H","H","H","H"],"H":21,"T":1,"S":0,"I":0,"A":0},"Keisya Andriani":{"daily":["L","L","L","L","H","H","H","T","H","H","L","H","H","H","H","L","L","L","T","H","H","H","H","H","L","H","H","H","H","S","H"],"H":19,"T":2,"S":1,"I":0,"A":0},"M. Aditya Prasetyo":{"daily":["L","L","L","L","T","H","H","H","T","T","L","T","H","H","H","L","L","L","H","H","H","H","H","H","L","H","H","T","H","H","H"],"H":17,"T":5,"S":0,"I":0,"A":0},"M. Fakhri Alfarizi":{"daily":["L","L","L","L","T","H","T","T","T","T","L","T","H","T","H","L","L","L","H","H","H","S","H","H","L","H","H","H","H","H","H"],"H":14,"T":7,"S":1,"I":0,"A":0},"M. Farhan Attalla":{"daily":["L","L","L","L","H","H","H","T","T","T","L","T","H","T","H","L","L","L","T","H","H","H","H","H","L","H","H","T","H","S","S"],"H":13,"T":7,"S":2,"I":0,"A":0},"M. Okta Reansyah":{"daily":["L","L","L","L","T","H","T","T","T","T","L","H","H","H","T","L","L","L","T","H","H","H","A","H","L","H","H","H","H","H","H"],"H":14,"T":7,"S":0,"I":0,"A":1},"M. Raffa Dimas Syahputra":{"daily":["L","L","L","L","H","H","H","T","S","S","L","H","H","H","H","L","L","L","H","H","H","H","H","I","L","H","H","H","H","H","H"],"H":18,"T":1,"S":2,"I":1,"A":0},"mariska abelia":{"daily":["L","L","L","L","H","T","H","T","T","T","L","H","H","H","H","L","L","L","T","H","H","H","H","H","L","H","H","H","H","T","H"],"H":16,"T":6,"S":0,"I":0,"A":0},"MUHAMMAD DANISH ALVARO":{"daily":["L","L","L","L","H","T","H","H","T","T","L","H","H","H","H","L","L","L","T","T","H","H","H","H","L","T","H","H","T","H","H"],"H":15,"T":7,"S":0,"I":0,"A":0},"Muhammad Ramadhan":{"daily":["L","L","L","L","H","T","T","T","T","S","L","T","H","S","H","L","L","L","H","S","T","H","H","S","L","H","H","H","H","T","H"],"H":11,"T":7,"S":4,"I":0,"A":0},"Muhammad Reffan Mahesa":{"daily":["L","L","L","L","H","T","H","T","T","H","L","H","H","H","H","L","L","L","H","H","H","H","H","H","L","H","H","H","H","H","H"],"H":19,"T":3,"S":0,"I":0,"A":0},"Muthia Khairunnisa":{"daily":["L","L","L","L","H","H","H","H","H","H","L","H","H","H","H","L","L","L","T","H","H","H","H","H","L","H","H","H","H","H","H"],"H":21,"T":1,"S":0,"I":0,"A":0},"Nabila syabannia":{"daily":["L","L","L","L","H","H","T","T","S","H","L","T","H","H","H","L","L","L","S","H","H","H","S","H","L","H","H","H","H","H","S"],"H":15,"T":3,"S":4,"I":0,"A":0},"Nazwa Syaqila Putri":{"daily":["L","L","L","L","H","H","H","H","T","H","L","H","H","H","H","L","L","L","H","H","H","S","S","H","L","H","H","H","H","H","H"],"H":19,"T":1,"S":2,"I":0,"A":0},"Nia Nursifa Zakia":{"daily":["L","L","L","L","H","H","H","H","T","H","L","H","H","H","H","L","L","L","T","H","H","H","H","S","L","H","H","H","H","H","H"],"H":19,"T":2,"S":1,"I":0,"A":0},"Olivia Syafa Maulia":{"daily":["L","L","L","L","H","H","H","T","T","H","L","H","H","H","H","L","L","L","T","H","T","H","H","H","L","H","H","H","H","H","H"],"H":18,"T":4,"S":0,"I":0,"A":0},"RAFA DIANSYAH":{"daily":["L","L","L","L","T","T","H","T","S","S","L","H","H","H","H","L","L","L","T","H","T","H","H","H","L","H","H","H","H","H","H"],"H":15,"T":5,"S":2,"I":0,"A":0},"Raihana Safa Qonita":{"daily":["L","L","L","L","H","S","H","H","T","H","L","H","H","H","S","L","L","L","I","H","H","H","H","I","L","H","H","H","H","S","S"],"H":15,"T":1,"S":4,"I":2,"A":0},"RHASYA ADNAN SAVERO IRAWAN":{"daily":["L","L","L","L","H","H","H","H","T","H","L","H","H","S","S","L","L","L","H","H","H","H","H","I","L","H","I","I","H","H","I"],"H":15,"T":1,"S":2,"I":4,"A":0},"Ririn Maretha Anggraini":{"daily":["L","L","L","L","H","H","H","T","T","H","L","H","H","H","S","L","L","L","T","I","T","T","H","H","L","H","T","H","H","H","S"],"H":13,"T":6,"S":2,"I":1,"A":0},"sarinah":{"daily":["L","L","L","L","H","T","S","S","S","T","L","H","H","H","T","L","L","L","T","H","H","H","H","H","L","H","H","H","H","H","H"],"H":15,"T":4,"S":3,"I":0,"A":0},"Siti Nur Qomaria":{"daily":["L","L","L","L","H","H","H","H","T","T","L","H","H","H","H","L","L","L","T","H","H","H","H","H","L","H","H","H","H","H","H"],"H":19,"T":3,"S":0,"I":0,"A":0},"Syafira Rahmadani":{"daily":["L","L","L","L","H","H","H","T","T","H","L","H","H","H","H","L","L","L","H","H","H","H","H","H","L","H","H","H","H","H","H"],"H":20,"T":2,"S":0,"I":0,"A":0},"Tri Juansyah":{"daily":["L","L","L","L","H","H","H","H","H","H","L","H","H","H","H","L","L","L","T","H","H","H","H","H","L","H","H","H","H","H","H"],"H":21,"T":1,"S":0,"I":0,"A":0},"Yustariani Putri":{"daily":["L","L","L","L","H","H","H","T","T","H","L","H","H","T","T","L","L","L","T","H","H","H","H","H","L","H","T","H","H","H","H"],"H":16,"T":6,"S":0,"I":0,"A":0},"Zabrina Salsabila":{"daily":["L","L","L","L","H","H","H","T","T","H","L","H","H","T","H","L","L","L","T","H","H","H","H","H","L","H","H","H","H","H","H"],"H":18,"T":4,"S":0,"I":0,"A":0}},"Feb 2026":{"Abu Muhammad Thalhah":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":15,"T":1,"S":0,"I":0,"A":0},"Aldino Septiansyah":{"daily":["L","T","S","T","S","T","S","L","S","S","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","S","H","H","","",""],"H":7,"T":3,"S":6,"I":0,"A":0},"Alia Andina Shabirah Ali":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","S","H","T","H","","",""],"H":13,"T":2,"S":1,"I":0,"A":0},"Attal Syahdabindo":{"daily":["L","H","H","S","S","T","H","L","S","S","S","H","H","L","L","L","L","L","L","L","L","L","L","H","H","S","S","H","","",""],"H":8,"T":1,"S":7,"I":0,"A":0},"Faris Fadlullah":{"daily":["L","T","H","H","H","T","S","L","A","H","S","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","T","H","","",""],"H":10,"T":3,"S":2,"I":0,"A":1},"Gabriel Mailandri R":{"daily":["L","S","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","S","","",""],"H":13,"T":1,"S":2,"I":0,"A":0},"Hilwana Rayya Ramadhani":{"daily":["L","H","H","H","H","T","H","L","T","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":14,"T":2,"S":0,"I":0,"A":0},"Jesika Al-Fitria":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":15,"T":1,"S":0,"I":0,"A":0},"Kanza Putri Navisyah":{"daily":["L","H","H","H","H","H","H","L","H","H","S","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":15,"T":0,"S":1,"I":0,"A":0},"Keisya Andriani":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":15,"T":1,"S":0,"I":0,"A":0},"M. Aditya Prasetyo":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":15,"T":1,"S":0,"I":0,"A":0},"M. Fakhri Alfarizi":{"daily":["L","H","H","H","H","I","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","T","H","I","","",""],"H":13,"T":1,"S":0,"I":2,"A":0},"M. Farhan Attalla":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","S","","",""],"H":14,"T":1,"S":1,"I":0,"A":0},"M. Okta Reansyah":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","S","H","","",""],"H":14,"T":1,"S":1,"I":0,"A":0},"M. Raffa Dimas Syahputra":{"daily":["L","H","H","H","H","S","S","L","I","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","I","H","H","H","","",""],"H":12,"T":0,"S":2,"I":2,"A":0},"mariska abelia":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":15,"T":1,"S":0,"I":0,"A":0},"MUHAMMAD DANISH ALVARO":{"daily":["L","H","H","H","H","T","H","L","T","H","H","H","H","L","L","L","L","L","L","L","L","L","L","S","S","S","S","S","","",""],"H":9,"T":2,"S":5,"I":0,"A":0},"Muhammad Ramadhan":{"daily":["L","H","H","H","H","S","H","L","H","H","H","S","S","L","L","L","L","L","L","L","L","L","L","H","S","H","H","H","","",""],"H":12,"T":0,"S":4,"I":0,"A":0},"Muhammad Reffan Mahesa":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":15,"T":1,"S":0,"I":0,"A":0},"Muthia Khairunnisa":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":15,"T":1,"S":0,"I":0,"A":0},"Nabila syabannia":{"daily":["L","H","H","H","T","T","H","L","H","H","H","S","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":13,"T":2,"S":1,"I":0,"A":0},"Nazwa Syaqila Putri":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":15,"T":1,"S":0,"I":0,"A":0},"Nia Nursifa Zakia":{"daily":["L","H","H","H","H","T","H","L","H","H","T","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":14,"T":2,"S":0,"I":0,"A":0},"Olivia Syafa Maulia":{"daily":["L","H","H","H","H","H","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":16,"T":0,"S":0,"I":0,"A":0},"RAFA DIANSYAH":{"daily":["L","H","H","H","H","T","H","L","I","I","I","T","H","L","L","L","L","L","L","L","L","L","L","S","H","H","H","I","","",""],"H":9,"T":2,"S":1,"I":4,"A":0},"Raihana Safa Qonita":{"daily":["L","H","H","H","H","T","H","L","I","H","H","H","H","L","L","L","L","L","L","L","L","L","L","S","H","H","S","H","","",""],"H":12,"T":1,"S":2,"I":1,"A":0},"RHASYA ADNAN SAVERO IRAWAN":{"daily":["L","H","H","H","H","T","I","L","H","H","H","H","I","L","L","L","L","L","L","L","L","L","L","H","H","H","S","H","","",""],"H":12,"T":1,"S":1,"I":2,"A":0},"Ririn Maretha Anggraini":{"daily":["L","H","H","H","H","A","H","L","T","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","S","H","","",""],"H":13,"T":1,"S":1,"I":0,"A":1},"sarinah":{"daily":["L","H","H","H","T","T","H","L","S","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":13,"T":2,"S":1,"I":0,"A":0},"Siti Nur Qomaria":{"daily":["L","H","H","H","H","T","I","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":14,"T":1,"S":0,"I":1,"A":0},"Syafira Rahmadani":{"daily":["L","H","H","H","T","T","H","L","H","H","S","H","T","L","L","L","L","L","L","L","L","L","L","H","H","T","T","H","","",""],"H":10,"T":5,"S":1,"I":0,"A":0},"Tri Juansyah":{"daily":["L","H","H","H","H","H","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","H","H","H","","",""],"H":16,"T":0,"S":0,"I":0,"A":0},"Yustariani Putri":{"daily":["L","H","H","H","H","H","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","H","T","T","H","","",""],"H":14,"T":2,"S":0,"I":0,"A":0},"Zabrina Salsabila":{"daily":["L","H","H","H","H","T","H","L","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","H","T","H","H","H","","",""],"H":14,"T":2,"S":0,"I":0,"A":0}},"Mar 2026":{"Abu Muhammad Thalhah":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":1,"S":0,"I":0,"A":0},"Aldino Septiansyah":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":0,"S":0,"I":0,"A":1},"Alia Andina Shabirah Ali":{"daily":["L","H","T","H","H","T","A","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":4,"T":2,"S":0,"I":0,"A":2},"Attal Syahdabindo":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":0,"S":0,"I":0,"A":2},"Faris Fadlullah":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":0,"S":0,"I":0,"A":1},"Gabriel Mailandri R":{"daily":["L","H","H","H","H","H","T","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":1,"S":0,"I":0,"A":1},"Hilwana Rayya Ramadhani":{"daily":["L","H","H","H","H","H","T","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":1,"S":0,"I":0,"A":0},"Jesika Al-Fitria":{"daily":["L","H","H","H","T","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":1,"S":0,"I":0,"A":1},"Kanza Putri Navisyah":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":0,"S":0,"I":0,"A":0},"Keisya Andriani":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":0,"S":0,"I":0,"A":1},"M. Aditya Prasetyo":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":1,"S":0,"I":0,"A":0},"M. Fakhri Alfarizi":{"daily":["L","H","H","H","H","T","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":5,"T":2,"S":0,"I":0,"A":1},"M. Farhan Attalla":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":1,"S":0,"I":0,"A":1},"M. Okta Reansyah":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":0,"S":0,"I":0,"A":1},"M. Raffa Dimas Syahputra":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":0,"S":0,"I":0,"A":2},"mariska abelia":{"daily":["L","H","H","H","H","T","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":1,"S":0,"I":0,"A":1},"MUHAMMAD DANISH ALVARO":{"daily":["L","S","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":0,"S":1,"I":0,"A":1},"Muhammad Ramadhan":{"daily":["L","T","T","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":5,"T":2,"S":0,"I":0,"A":1},"Muhammad Reffan Mahesa":{"daily":["L","S","T","T","T","A","T","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":0,"T":4,"S":1,"I":0,"A":3},"Muthia Khairunnisa":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":0,"S":0,"I":0,"A":0},"Nabila syabannia":{"daily":["L","S","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":0,"S":1,"I":0,"A":1},"Nazwa Syaqila Putri":{"daily":["L","I","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":0,"S":0,"I":1,"A":1},"Nia Nursifa Zakia":{"daily":["L","I","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":0,"S":0,"I":1,"A":0},"Olivia Syafa Maulia":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":0,"S":0,"I":0,"A":0},"RAFA DIANSYAH":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":0,"S":0,"I":0,"A":1},"Raihana Safa Qonita":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":0,"S":0,"I":0,"A":1},"RHASYA ADNAN SAVERO IRAWAN":{"daily":["L","S","H","H","H","H","T","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":4,"T":1,"S":1,"I":0,"A":2},"Ririn Maretha Anggraini":{"daily":["L","H","H","T","T","A","A","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":3,"T":2,"S":0,"I":0,"A":3},"sarinah":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":0,"S":0,"I":0,"A":1},"Siti Nur Qomaria":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":8,"T":0,"S":0,"I":0,"A":0},"Syafira Rahmadani":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":7,"T":1,"S":0,"I":0,"A":0},"Tri Juansyah":{"daily":["L","A","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":0,"S":0,"I":0,"A":2},"Yustariani Putri":{"daily":["L","H","H","H","H","T","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":5,"T":1,"S":0,"I":0,"A":2},"Zabrina Salsabila":{"daily":["L","H","H","H","H","H","H","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L"],"H":6,"T":0,"S":0,"I":0,"A":2}},"Apr 2026":{"Abu Muhammad Thalhah":{"daily":["T","T","L","L","L","H","H","T","L","L","L","L","L","L","L","L","T","H","L","H","H","H","H","H","T","L","T","T","H","T",""],"H":9,"T":8,"S":0,"I":0,"A":0},"Aldino Septiansyah":{"daily":["H","H","L","L","L","H","H","A","L","L","L","L","L","L","L","L","H","H","L","S","H","S","H","H","H","L","H","H","H","H",""],"H":14,"T":0,"S":2,"I":0,"A":1},"Alia Andina Shabirah Ali":{"daily":["H","H","L","L","L","H","H","S","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","I","L","H","H","H","H",""],"H":15,"T":0,"S":1,"I":1,"A":0},"Attal Syahdabindo":{"daily":["S","H","L","L","L","H","H","S","L","L","L","L","L","L","L","L","H","S","L","H","H","H","H","H","I","L","I","I","H","H",""],"H":11,"T":0,"S":3,"I":3,"A":0},"Faris Fadlullah":{"daily":["H","H","L","L","L","H","H","S","L","L","L","L","L","L","L","L","S","H","L","H","H","H","H","H","H","L","H","H","H","S",""],"H":14,"T":0,"S":3,"I":0,"A":0},"Gabriel Mailandri R":{"daily":["H","H","L","L","L","I","I","S","L","L","L","L","L","L","L","L","H","H","L","A","H","H","H","H","H","L","H","H","H","H",""],"H":13,"T":0,"S":1,"I":2,"A":1},"Hilwana Rayya Ramadhani":{"daily":["H","H","L","L","L","T","H","H","L","L","L","L","L","L","L","L","T","H","L","H","H","T","H","H","H","L","H","T","T","T",""],"H":11,"T":6,"S":0,"I":0,"A":0},"Jesika Al-Fitria":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","S","L","H","H","H","H","T","H","L","H","H","H","H",""],"H":15,"T":1,"S":1,"I":0,"A":0},"Kanza Putri Navisyah":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":17,"T":0,"S":0,"I":0,"A":0},"Keisya Andriani":{"daily":["I","I","L","L","L","S","H","H","L","L","L","L","L","L","L","L","I","I","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":12,"T":0,"S":1,"I":4,"A":0},"M. Aditya Prasetyo":{"daily":["T","H","L","L","L","H","H","T","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","T","L","T","T","H","H",""],"H":12,"T":5,"S":0,"I":0,"A":0},"M. Fakhri Alfarizi":{"daily":["H","H","L","L","L","H","H","T","L","L","L","L","L","L","L","L","T","H","L","T","T","T","T","H","I","L","H","H","H","S",""],"H":9,"T":6,"S":1,"I":1,"A":0},"M. Farhan Attalla":{"daily":["T","T","L","L","L","H","H","T","L","L","L","L","L","L","L","L","T","H","L","S","H","H","H","H","T","L","T","T","H","T",""],"H":8,"T":8,"S":1,"I":0,"A":0},"M. Okta Reansyah":{"daily":["H","H","L","L","L","H","H","S","L","L","L","L","L","L","L","L","H","H","L","H","H","H","T","H","H","L","H","H","H","H",""],"H":15,"T":1,"S":1,"I":0,"A":0},"M. Raffa Dimas Syahputra":{"daily":["H","H","L","L","L","S","H","S","L","L","L","L","L","L","L","L","H","I","L","H","H","H","H","H","S","L","S","H","H","H",""],"H":12,"T":0,"S":4,"I":1,"A":0},"mariska abelia":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":17,"T":0,"S":0,"I":0,"A":0},"MUHAMMAD DANISH ALVARO":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","A","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":16,"T":0,"S":0,"I":0,"A":1},"Muhammad Ramadhan":{"daily":["S","S","L","L","L","S","S","S","L","L","L","L","L","L","L","L","H","S","L","T","T","T","S","S","H","L","H","H","H","H",""],"H":6,"T":3,"S":8,"I":0,"A":0},"Muhammad Reffan Mahesa":{"daily":["H","H","L","L","L","H","H","I","L","L","L","L","L","L","L","L","H","S","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":15,"T":0,"S":1,"I":1,"A":0},"Muthia Khairunnisa":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":17,"T":0,"S":0,"I":0,"A":0},"Nabila syabannia":{"daily":["H","S","L","L","L","H","H","S","L","L","L","L","L","L","L","L","H","S","L","H","H","S","S","H","H","L","H","H","S","H",""],"H":11,"T":0,"S":6,"I":0,"A":0},"Nazwa Syaqila Putri":{"daily":["H","H","L","L","L","H","H","S","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":16,"T":0,"S":1,"I":0,"A":0},"Nia Nursifa Zakia":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":17,"T":0,"S":0,"I":0,"A":0},"Olivia Syafa Maulia":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":17,"T":0,"S":0,"I":0,"A":0},"RAFA DIANSYAH":{"daily":["H","H","L","L","L","S","H","A","L","L","L","L","L","L","L","L","A","H","L","H","I","H","H","H","H","L","H","H","H","H",""],"H":13,"T":0,"S":1,"I":1,"A":2},"Raihana Safa Qonita":{"daily":["H","H","L","L","L","H","I","H","L","L","L","L","L","L","L","L","I","H","L","H","H","H","H","I","I","L","S","H","S","S",""],"H":10,"T":0,"S":3,"I":4,"A":0},"RHASYA ADNAN SAVERO IRAWAN":{"daily":["H","S","L","L","L","H","S","S","L","L","L","L","L","L","L","L","H","I","L","H","H","H","H","H","I","L","H","H","H","H",""],"H":12,"T":0,"S":3,"I":2,"A":0},"Ririn Maretha Anggraini":{"daily":["H","H","L","L","L","H","H","T","L","L","L","L","L","L","L","L","H","S","L","H","H","H","T","H","H","L","H","H","H","H",""],"H":14,"T":2,"S":1,"I":0,"A":0},"sarinah":{"daily":["H","S","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","S","L","S","S","H","H","H","H","L","H","H","H","H",""],"H":13,"T":0,"S":4,"I":0,"A":0},"Siti Nur Qomaria":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":17,"T":0,"S":0,"I":0,"A":0},"Syafira Rahmadani":{"daily":["H","H","L","L","L","H","H","S","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":16,"T":0,"S":1,"I":0,"A":0},"Tri Juansyah":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","H","L","H","H","H","H","H","H","L","H","H","H","H",""],"H":17,"T":0,"S":0,"I":0,"A":0},"Yustariani Putri":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","T","L","H","I","H","H","H","H","L","H","H","H","H",""],"H":15,"T":1,"S":0,"I":1,"A":0},"Zabrina Salsabila":{"daily":["H","H","L","L","L","H","H","H","L","L","L","L","L","L","L","L","H","H","L","H","I","H","H","H","H","L","H","H","T","H",""],"H":15,"T":1,"S":0,"I":1,"A":0}},"Mei 2026":{"Abu Muhammad Thalhah":{"daily":["L","L","L","H","H","H","A","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","I","L","H","H","L","L","L","L","L"],"H":15,"T":0,"S":0,"I":1,"A":8},"Aldino Septiansyah":{"daily":["L","L","L","H","H","H","A","H","H","L","S","H","H","L","L","L","L","H","H","H","H","H","H","L","S","H","L","L","L","L","L"],"H":14,"T":0,"S":2,"I":0,"A":8},"Alia Andina Shabirah Ali":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","S","L","H","H","L","L","L","L","L"],"H":16,"T":0,"S":1,"I":0,"A":7},"Attal Syahdabindo":{"daily":["L","L","L","A","H","H","H","H","H","L","H","H","H","L","L","L","L","H","S","S","H","H","H","L","I","S","L","L","L","L","L"],"H":12,"T":0,"S":3,"I":1,"A":8},"Faris Fadlullah":{"daily":["L","L","L","S","H","H","T","H","H","L","H","H","H","L","L","L","L","H","H","S","H","H","A","L","H","H","L","L","L","L","L"],"H":13,"T":1,"S":2,"I":0,"A":8},"Gabriel Mailandri R":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":17,"T":0,"S":0,"I":0,"A":7},"Hilwana Rayya Ramadhani":{"daily":["L","L","L","H","H","H","T","T","H","L","H","H","T","L","L","L","L","T","T","H","H","H","H","L","H","H","L","L","L","L","L"],"H":12,"T":5,"S":0,"I":0,"A":7},"Jesika Al-Fitria":{"daily":["L","L","L","H","H","H","T","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":16,"T":1,"S":0,"I":0,"A":7},"Kanza Putri Navisyah":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","S","L","L","L","L","L"],"H":16,"T":0,"S":1,"I":0,"A":7},"Keisya Andriani":{"daily":["L","L","L","H","H","H","A","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":16,"T":0,"S":0,"I":0,"A":8},"M. Aditya Prasetyo":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":17,"T":0,"S":0,"I":0,"A":7},"M. Fakhri Alfarizi":{"daily":["L","L","L","H","T","H","T","T","T","L","T","H","T","L","L","L","L","H","T","T","T","T","T","L","H","H","L","L","L","L","L"],"H":6,"T":11,"S":0,"I":0,"A":7},"M. Farhan Attalla":{"daily":["L","L","L","H","H","H","A","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","T","H","L","L","L","L","L"],"H":15,"T":1,"S":0,"I":0,"A":8},"M. Okta Reansyah":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","S","H","L","L","L","L","L"],"H":16,"T":0,"S":1,"I":0,"A":7},"M. Raffa Dimas Syahputra":{"daily":["L","L","L","H","H","H","A","I","I","L","H","H","H","L","L","L","L","H","H","S","H","H","A","L","H","I","L","L","L","L","L"],"H":11,"T":0,"S":1,"I":3,"A":9},"mariska abelia":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":17,"T":0,"S":0,"I":0,"A":7},"MUHAMMAD DANISH ALVARO":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","I","L","L","L","L","L"],"H":16,"T":0,"S":0,"I":1,"A":7},"Muhammad Ramadhan":{"daily":["L","L","L","H","S","H","T","H","A","L","H","T","T","L","L","L","L","H","S","H","H","T","T","L","A","A","L","L","L","L","L"],"H":7,"T":5,"S":2,"I":0,"A":10},"Muhammad Reffan Mahesa":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","T","H","L","L","L","L","L"],"H":16,"T":1,"S":0,"I":0,"A":7},"Muthia Khairunnisa":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","I","H","L","L","L","L","L"],"H":16,"T":0,"S":0,"I":1,"A":7},"Nabila syabannia":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","S","L","L","L","L","H","H","H","H","S","S","L","H","S","L","L","L","L","L"],"H":13,"T":0,"S":4,"I":0,"A":7},"Nazwa Syaqila Putri":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","S","H","L","H","S","L","L","L","L","L"],"H":15,"T":0,"S":2,"I":0,"A":7},"Nia Nursifa Zakia":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":17,"T":0,"S":0,"I":0,"A":7},"Olivia Syafa Maulia":{"daily":["L","L","L","H","H","H","T","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":16,"T":1,"S":0,"I":0,"A":7},"RAFA DIANSYAH":{"daily":["L","L","L","H","H","H","A","H","H","L","H","H","T","L","L","L","L","T","H","H","T","H","H","L","I","H","L","L","L","L","L"],"H":12,"T":3,"S":0,"I":1,"A":8},"Raihana Safa Qonita":{"daily":["L","L","L","H","H","H","H","H","S","L","H","H","S","L","L","L","L","H","S","H","H","S","S","L","H","H","L","L","L","L","L"],"H":12,"T":0,"S":5,"I":0,"A":7},"RHASYA ADNAN SAVERO IRAWAN":{"daily":["L","L","L","H","H","H","T","H","I","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":15,"T":1,"S":0,"I":1,"A":7},"Ririn Maretha Anggraini":{"daily":["L","L","L","H","H","H","H","H","T","L","H","H","S","L","L","L","L","T","H","H","H","T","H","L","H","H","L","L","L","L","L"],"H":13,"T":3,"S":1,"I":0,"A":7},"sarinah":{"daily":["L","L","L","H","H","H","S","H","H","L","H","H","T","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":15,"T":1,"S":1,"I":0,"A":7},"Siti Nur Qomaria":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":17,"T":0,"S":0,"I":0,"A":7},"Syafira Rahmadani":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","S","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":16,"T":0,"S":1,"I":0,"A":7},"Tri Juansyah":{"daily":["L","L","L","H","H","H","H","H","H","L","H","H","H","L","L","L","L","H","H","H","H","H","H","L","H","H","L","L","L","L","L"],"H":17,"T":0,"S":0,"I":0,"A":7},"Yustariani Putri":{"daily":["L","L","L","H","H","H","H","I","H","L","H","H","T","L","L","L","L","H","H","H","I","H","H","L","H","H","L","L","L","L","L"],"H":14,"T":1,"S":0,"I":2,"A":7},"Zabrina Salsabila":{"daily":["L","L","L","H","H","I","I","I","H","L","H","H","T","L","L","L","L","H","H","H","I","I","I","L","H","H","L","L","L","L","L"],"H":10,"T":1,"S":0,"I":6,"A":7}}},"total":{"Abu Muhammad Thalhah":{"H":81,"T":51,"S":4,"I":2,"A":28},"Aldino Septiansyah":{"H":98,"T":15,"S":25,"I":1,"A":27},"Alia Andina Shabirah Ali":{"H":113,"T":17,"S":9,"I":1,"A":26},"Attal Syahdabindo":{"H":94,"T":10,"S":23,"I":6,"A":33},"Faris Fadlullah":{"H":101,"T":15,"S":15,"I":5,"A":30},"Gabriel Mailandri R":{"H":122,"T":9,"S":7,"I":2,"A":26},"Hilwana Rayya Ramadhani":{"H":109,"T":29,"S":1,"I":2,"A":25},"Jesika Al-Fitria":{"H":124,"T":9,"S":7,"I":1,"A":25},"Kanza Putri Navisyah":{"H":134,"T":4,"S":3,"I":0,"A":25},"Keisya Andriani":{"H":126,"T":7,"S":2,"I":5,"A":26},"M. Aditya Prasetyo":{"H":121,"T":19,"S":0,"I":0,"A":26},"M. Fakhri Alfarizi":{"H":79,"T":54,"S":2,"I":5,"A":26},"M. Farhan Attalla":{"H":90,"T":40,"S":7,"I":1,"A":28},"M. Okta Reansyah":{"H":121,"T":14,"S":3,"I":1,"A":27},"M. Raffa Dimas Syahputra":{"H":109,"T":6,"S":13,"I":8,"A":30},"mariska abelia":{"H":122,"T":19,"S":0,"I":0,"A":25},"MUHAMMAD DANISH ALVARO":{"H":106,"T":21,"S":8,"I":2,"A":29},"Muhammad Ramadhan":{"H":61,"T":51,"S":23,"I":1,"A":30},"Muhammad Reffan Mahesa":{"H":108,"T":26,"S":3,"I":1,"A":28},"Muthia Khairunnisa":{"H":134,"T":7,"S":0,"I":1,"A":24},"Nabila syabannia":{"H":101,"T":11,"S":27,"I":1,"A":26},"Nazwa Syaqila Putri":{"H":120,"T":6,"S":9,"I":5,"A":26},"Nia Nursifa Zakia":{"H":130,"T":9,"S":2,"I":1,"A":24},"Olivia Syafa Maulia":{"H":131,"T":9,"S":2,"I":0,"A":24},"RAFA DIANSYAH":{"H":104,"T":13,"S":9,"I":11,"A":29},"Raihana Safa Qonita":{"H":87,"T":11,"S":27,"I":11,"A":30},"RHASYA ADNAN SAVERO IRAWAN":{"H":102,"T":7,"S":14,"I":17,"A":26},"Ririn Maretha Anggraini":{"H":83,"T":43,"S":6,"I":3,"A":31},"sarinah":{"H":99,"T":23,"S":17,"I":2,"A":25},"Siti Nur Qomaria":{"H":133,"T":8,"S":0,"I":1,"A":24},"Syafira Rahmadani":{"H":115,"T":22,"S":5,"I":0,"A":24},"Tri Juansyah":{"H":135,"T":1,"S":4,"I":0,"A":26},"Yustariani Putri":{"H":107,"T":25,"S":3,"I":4,"A":27},"Zabrina Salsabila":{"H":107,"T":21,"S":3,"I":9,"A":26}},"months":["Okt 2025","Nov 2025","Des 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026","Mei 2026"]};
+
+const MONTHS = DATA.months;
+const STUDENTS = DATA.students;
+const COLORS = {
+  H: {bg:'var(--green-bg)',fg:'var(--green)',hex:'#3fb950'},
+  T: {bg:'var(--yellow-bg)',fg:'var(--yellow)',hex:'#d29922'},
+  S: {bg:'var(--blue-bg)',fg:'var(--blue)',hex:'#58a6ff'},
+  I: {bg:'#1e1a2e',fg:'#a78bfa',hex:'#a78bfa'},
+  A: {bg:'var(--red-bg)',fg:'var(--red)',hex:'#f85149'},
+  L: {bg:'var(--gray-bg)',fg:'var(--text-dim)',hex:'#484f58'}
+};
+const LABELS = {H:'Hadir',T:'Terlambat',S:'Sakit',I:'Izin',A:'Alpa',L:'Libur'};
+const DAY_ABBR = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const MONTH_START_DAY = {
+  'Okt 2025': 3, // Wed=3
+  'Nov 2025': 6, // Sat=6
+  'Des 2025': 1, // Mon=1
+  'Jan 2026': 4, // Thu=4
+  'Feb 2026': 0, // Sun=0
+  'Mar 2026': 0, // Sun=0
+  'Apr 2026': 3, // Wed=3
+  'Mei 2026': 5  // Fri=5
+};
+const MONTH_DAYS = {
+  'Okt 2025': 31,'Nov 2025': 30,'Des 2025': 31,
+  'Jan 2026': 31,'Feb 2026': 28,'Mar 2026': 31,
+  'Apr 2026': 30,'Mei 2026': 31
+};
+
+function getInitials(name) {
+  return name.split(' ').map(w=>w[0]?.toUpperCase()||'').join('').slice(0,2);
+}
+function avatarColor(idx) {
+  const cols = ['#1f6feb20,#388bfd','#16191f,#3fb950','#2b1e06,#d29922','#2c0b0e,#f85149','#1e1a2e,#a78bfa','#12261e,#3fb950','#0c1a2e,#58a6ff'];
+  const pairs = [['#1f4068','#58a6ff'],['#0d3320','#3fb950'],['#3d2a00','#e3b341'],['#3d0f10','#f85149'],['#1e1842','#a78bfa'],['#0c2518','#2ea043'],['#0a1525','#1f6feb']];
+  const p = pairs[idx % pairs.length];
+  return {bg: p[0], fg: p[1]};
+}
+function getTotal(name) { return DATA.total[name] || {H:0,T:0,S:0,I:0,A:0}; }
+function getMonthData(month, name) { return DATA.monthly[month]?.[name] || {H:0,T:0,S:0,I:0,A:0,daily:[]}; }
+
+function hadirRate(name) {
+  const t = getTotal(name);
+  const total = t.H + t.T + t.S + t.I + t.A;
+  if(!total) return 0;
+  return Math.round((t.H+t.T)/total*100);
+}
+
+function rateColor(pct) {
+  if(pct >= 90) return 'var(--green)';
+  if(pct >= 75) return 'var(--yellow)';
+  return 'var(--red)';
+}
+
+// ── RENDER CARDS ──────────────────────────────────────────────
+function renderCards(filtered) {
+  const grid = document.getElementById('studentGrid');
+  const info = document.getElementById('resultsInfo');
+  info.innerHTML = `Menampilkan <span>${filtered.length}</span> dari <span>${STUDENTS.length}</span> siswa`;
+  grid.innerHTML = filtered.map((s, i) => {
+    const t = getTotal(s.nama);
+    const rate = hadirRate(s.nama);
+    const ac = avatarColor(s.no-1);
+    const totalSchool = t.H+t.T+t.S+t.I+t.A;
+    return `<div class="student-card" onclick="openModal('${s.nama.replace(/'/g,"\\'")}')" >
+      <div class="card-header">
+        <div class="avatar" style="background:${ac.bg};color:${ac.fg}">${getInitials(s.nama)}</div>
+        <div>
+          <div class="card-name">${s.nama}</div>
+          <div class="card-no">No. ${String(s.no).padStart(2,'0')} &nbsp;·&nbsp; ${totalSchool} hari aktif</div>
+        </div>
+      </div>
+      <div class="rate-bar-wrap">
+        <div class="rate-label">
+          <span>Tingkat Kehadiran</span>
+          <span style="color:${rateColor(rate)}">${rate}%</span>
+        </div>
+        <div class="rate-bar">
+          <div class="rate-fill" style="width:${rate}%;background:${rateColor(rate)}"></div>
+        </div>
+      </div>
+      <div class="mini-stats">
+        ${['H','T','S','I','A'].map(k=>`<div class="mini-stat" style="background:${COLORS[k].bg}">
+          <div class="mini-stat-val" style="color:${COLORS[k].fg}">${t[k]||0}</div>
+          <div class="mini-stat-lbl">${k}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── MODAL ─────────────────────────────────────────────────────
+let activeModalStudent = null;
+let activeModalMonth = 'total';
+
+function openModal(name) {
+  activeModalStudent = name;
+  activeModalMonth = 'total';
+  buildModal();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModal(e) {
+  if(e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function buildModal() {
+  const name = activeModalStudent;
+  const idx = STUDENTS.find(s=>s.nama===name)?.no - 1;
+  const ac = avatarColor(idx);
+  const t = getTotal(name);
+
+  document.getElementById('mAvatar').textContent = getInitials(name);
+  document.getElementById('mAvatar').style.background = ac.bg;
+  document.getElementById('mAvatar').style.color = ac.fg;
+  document.getElementById('mName').textContent = name;
+  const rate = hadirRate(name);
+  document.getElementById('mSub').innerHTML = `Kelas X6 &nbsp;·&nbsp; Tingkat kehadiran: <span style="color:${rateColor(rate)};font-weight:700">${rate}%</span>`;
+
+  // Tabs
+  const tabs = document.getElementById('modalTabs');
+  const allTabs = ['total', ...MONTHS];
+  tabs.innerHTML = allTabs.map(m => `<button class="modal-tab ${activeModalMonth===m?'active':''}" onclick="switchModalTab('${m.replace(/'/g,"\\'")}')">${m==='total'?'Total':m}</button>`).join('');
+
+  buildModalBody();
+}
+
+function switchModalTab(month) {
+  activeModalMonth = month;
+  // update tab active
+  document.querySelectorAll('.modal-tab').forEach((btn,i) => {
+    const allTabs = ['total', ...MONTHS];
+    btn.classList.toggle('active', allTabs[i] === month);
+  });
+  buildModalBody();
+}
+
+function buildModalBody() {
+  const name = activeModalStudent;
+  const month = activeModalMonth;
+  const body = document.getElementById('modalBody');
+
+  if(month === 'total') {
+    const t = getTotal(name);
+    body.innerHTML = `
+      <div class="summary-stats">
+        ${['H','T','S','I','A'].map(k=>`<div class="sum-stat" style="background:${COLORS[k].bg}">
+          <div class="sum-val" style="color:${COLORS[k].fg}">${t[k]||0}</div>
+          <div class="sum-lbl" style="color:${COLORS[k].fg}">${LABELS[k]}</div>
+        </div>`).join('')}
+      </div>
+      <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;">Rekap per Bulan</div>
+      <div class="month-summary-grid">
+        ${MONTHS.map(m => {
+          const md = getMonthData(m, name);
+          return `<div class="month-row">
+            <div class="month-name">${m}</div>
+            <div class="month-bars">
+              ${['H','T','S','I','A'].map(k => md[k] ? `<span class="month-badge" style="background:${COLORS[k].bg};color:${COLORS[k].fg}">${k}:${md[k]}</span>` : '').join('')}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="legend">
+        ${['H','T','S','I','A'].map(k=>`<div class="legend-item"><div class="legend-dot" style="background:${COLORS[k].hex}"></div>${LABELS[k]}</div>`).join('')}
+      </div>`;
+  } else {
+    const md = getMonthData(month, name);
+    const daily = md.daily || [];
+    const startDay = MONTH_START_DAY[month] || 0;
+    const totalDays = MONTH_DAYS[month] || 31;
+
+    // build calendar
+    let calCells = DAY_ABBR.map(d => `<div class="cal-day-header">${d}</div>`).join('');
+    // empty cells
+    for(let i=0;i<startDay;i++) calCells += `<div class="cal-day cal-empty"></div>`;
+    for(let d=1;d<=totalDays;d++) {
+      const code = daily[d-1] || '';
+      const cls = code ? `cal-${code}` : 'cal-L';
+      const dot = code === 'L' ? '—' : (code || '?');
+      calCells += `<div class="cal-day ${cls}" title="Tgl ${d}: ${LABELS[code]||'?'}"><span class="cal-day-num">${d}</span><span class="cal-dot">${dot}</span></div>`;
+    }
+
+    body.innerHTML = `
+      <div class="summary-stats">
+        ${['H','T','S','I','A'].map(k=>`<div class="sum-stat" style="background:${COLORS[k].bg}">
+          <div class="sum-val" style="color:${COLORS[k].fg}">${md[k]||0}</div>
+          <div class="sum-lbl" style="color:${COLORS[k].fg}">${LABELS[k]}</div>
+        </div>`).join('')}
+      </div>
+      <div class="cal-label">Kalender Kehadiran — ${month}</div>
+      <div class="calendar">${calCells}</div>
+      <div class="legend">
+        ${['H','T','S','I','A','L'].map(k=>`<div class="legend-item"><div class="legend-dot" style="background:${COLORS[k].hex}"></div>${LABELS[k]}</div>`).join('')}
+      </div>`;
+  }
+}
+
+// ── RANKING ───────────────────────────────────────────────────
+let rankSort = 'hadir';
+function setRankSort(s) {
+  rankSort = s;
+  document.querySelectorAll('.rank-sort-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sort'+s.charAt(0).toUpperCase()+s.slice(1)).classList.add('active');
+  renderRanking();
+}
+function renderRanking() {
+  const sorted = [...STUDENTS].sort((a,b) => {
+    const ta = getTotal(a.nama), tb = getTotal(b.nama);
+    if(rankSort==='hadir') return (tb.H+tb.T) - (ta.H+ta.T);
+    if(rankSort==='alpa') return tb.A - ta.A;
+    if(rankSort==='terlambat') return tb.T - ta.T;
+    return 0;
+  });
+  const maxVal = Math.max(...sorted.map(s=>{
+    const t=getTotal(s.nama);
+    if(rankSort==='hadir') return t.H+t.T;
+    if(rankSort==='alpa') return t.A;
+    return t.T;
+  }));
+
+  document.getElementById('rankList').innerHTML = sorted.map((s,i) => {
+    const t = getTotal(s.nama);
+    const val = rankSort==='hadir' ? t.H+t.T : rankSort==='alpa' ? t.A : t.T;
+    const pct = maxVal ? Math.round(val/maxVal*100) : 0;
+    const rate = hadirRate(s.nama);
+    const ac = avatarColor(s.no-1);
+    const rankCls = i===0?'top1':i===1?'top2':i===2?'top3':'';
+    const barColor = rankSort==='hadir' ? rateColor(rate) : rankSort==='alpa'?'var(--red)':'var(--yellow)';
+    return `<div class="rank-item" onclick="openModal('${s.nama.replace(/'/g,"\\'")}')" >
+      <div class="rank-num ${rankCls}">#${i+1}</div>
+      <div class="rank-avatar" style="background:${ac.bg};color:${ac.fg}">${getInitials(s.nama)}</div>
+      <div class="rank-name">${s.nama}</div>
+      <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+      <div class="rank-pct" style="color:${barColor}">${val}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── OVERVIEW ──────────────────────────────────────────────────
+function renderOverview() {
+  // aggregate totals
+  let totH=0,totT=0,totS=0,totI=0,totA=0;
+  STUDENTS.forEach(s=>{
+    const t=getTotal(s.nama);
+    totH+=t.H; totT+=t.T; totS+=t.S; totI+=t.I; totA+=t.A;
+  });
+  const grandTotal = totH+totT+totS+totI+totA;
+  const avgH = Math.round(totH/STUDENTS.length);
+  const avgA = Math.round(totA/STUDENTS.length);
+  const bestStudent = [...STUDENTS].sort((a,b)=>hadirRate(b.nama)-hadirRate(a.nama))[0];
+  const worstAlpa = [...STUDENTS].sort((a,b)=>getTotal(b.nama).A-getTotal(a.nama).A)[0];
+
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-card-val" style="color:var(--green)">${avgH}</div>
+      <div class="stat-card-lbl">Rata-rata Hadir per Siswa</div>
+      <div class="stat-card-sub">Total ${totH} hari hadir keseluruhan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-val" style="color:var(--yellow)">${totT}</div>
+      <div class="stat-card-lbl">Total Terlambat Kelas</div>
+      <div class="stat-card-sub">Rata-rata ${Math.round(totT/STUDENTS.length)} per siswa</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-val" style="color:var(--red)">${totA}</div>
+      <div class="stat-card-lbl">Total Alpa Kelas</div>
+      <div class="stat-card-sub">Rata-rata ${avgA} per siswa</div>
+    </div>
+    <div class="stat-card" style="cursor:pointer" onclick="openModal('${bestStudent.nama.replace(/'/g,"\\'")}')" >
+      <div class="stat-card-val" style="color:var(--blue);font-size:16px;margin-bottom:8px">${bestStudent.nama}</div>
+      <div class="stat-card-lbl">Kehadiran Terbaik</div>
+      <div class="stat-card-sub">Tingkat kehadiran ${hadirRate(bestStudent.nama)}%</div>
+    </div>`;
+
+  // month chart
+  const maxH = Math.max(...MONTHS.map(m=>{
+    return STUDENTS.reduce((s,st)=>s+getMonthData(m,st.nama).H,0)/STUDENTS.length;
+  }));
+  document.getElementById('monthChart').innerHTML = MONTHS.map(m=>{
+    const avgH = STUDENTS.reduce((s,st)=>s+getMonthData(m,st.nama).H,0)/STUDENTS.length;
+    const pct = maxH ? Math.round(avgH/maxH*100) : 0;
+    return `<div class="bar-row">
+      <div class="bar-label">${m}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--green)"></div></div>
+      <div class="bar-val">${avgH.toFixed(1)}</div>
+    </div>`;
+  }).join('');
+
+  // pie chart (donut style using conic-gradient)
+  const items = [
+    {k:'H',v:totH,label:'Hadir'},
+    {k:'T',v:totT,label:'Terlambat'},
+    {k:'S',v:totS,label:'Sakit'},
+    {k:'I',v:totI,label:'Izin'},
+    {k:'A',v:totA,label:'Alpa'},
+  ];
+  let cumulPct = 0;
+  const segments = items.map(item=>{
+    const pct = grandTotal ? item.v/grandTotal*360 : 0;
+    const start = cumulPct;
+    cumulPct += pct;
+    return `${COLORS[item.k].hex} ${start}deg ${cumulPct}deg`;
+  });
+  const donutStyle = `conic-gradient(${segments.join(',')})`;
+
+  document.getElementById('pieChart').innerHTML = `
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div style="width:100px;height:100px;border-radius:50%;background:${donutStyle};flex-shrink:0;mask:radial-gradient(circle 38px,transparent 38px,black 38px)">
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+        ${items.map(item=>{
+          const pct = grandTotal ? (item.v/grandTotal*100).toFixed(1) : 0;
+          return `<div style="display:flex;align-items:center;gap:6px">
+            <div style="width:10px;height:10px;border-radius:2px;background:${COLORS[item.k].hex};flex-shrink:0"></div>
+            <span style="font-size:11px;color:var(--text-muted);flex:1">${item.label}</span>
+            <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text)">${pct}%</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+// ── VIEW SWITCHING ─────────────────────────────────────────────
+let currentView = 'cards';
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  if(view==='ranking') renderRanking();
+  if(view==='overview') renderOverview();
+  if(view==='table') renderAttTableView();
+}
+
+// ── ATTENDANCE TABLE ───────────────────────────────────────────
+let activeTableMonth = MONTHS[0];
+
+function setTableMonth(m) {
+  activeTableMonth = m;
+  document.querySelectorAll('.tbl-month-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.m === m);
+  });
+  buildAttTable();
+}
+
+function renderAttTableView() {
+  const tabs = document.getElementById('tblMonthTabs');
+  tabs.innerHTML = `<span class="tbl-month-tabs-label">Bulan</span>` +
+    MONTHS.map(m =>
+      `<button class="tbl-month-btn${m===activeTableMonth?' active':''}" data-m="${m}" onclick="setTableMonth(this.dataset.m)">${m}</button>`
+    ).join('');
+  buildAttTable();
+}
+
+function buildAttTable() {
+  const m = activeTableMonth;
+  const days  = MONTH_DAYS[m]    || 31;
+  const start = MONTH_START_DAY[m] || 0;
+  const DOW   = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  const WEEKEND = [0, 6]; // Sun, Sat
+
+  /* ── HEADER ── */
+  let html = `<thead>
+    <tr>
+      <th class="t-no t-hdr-corner" rowspan="2" style="width:32px">No</th>
+      <th class="t-name t-hdr-corner" rowspan="2" style="cursor:default">Nama Siswa</th>
+      <th class="t-span-hdr" colspan="${days}">Tanggal</th>
+      <th class="t-span-hdr t-span-rekap" colspan="5">Rekap</th>
+    </tr>
+    <tr>`;
+
+  for (let d = 1; d <= days; d++) {
+    const dow = (start + d - 1) % 7;
+    const wknd = WEEKEND.includes(dow) ? ' t-weekend-hdr' : '';
+    html += `<th class="t-date${wknd}">
+      <div class="t-date-inner">
+        <span class="t-date-num">${d}</span>
+        <span class="t-dow">${DOW[dow]}</span>
+      </div></th>`;
+  }
+  ['H','T','S','I','A'].forEach(k => {
+    html += `<th class="t-sum-hdr" style="color:${COLORS[k].fg};background:${COLORS[k].bg}">${k}</th>`;
+  });
+  html += `</tr></thead><tbody>`;
+
+  /* ── ROWS ── */
+  STUDENTS.forEach((s, idx) => {
+    const md    = getMonthData(m, s.nama);
+    const daily = md.daily || [];
+    const ac    = avatarColor(s.no - 1);
+
+    html += `<tr>
+      <td class="t-no">${s.no}</td>
+      <td class="t-name" data-idx="${idx}" onclick="openModal(STUDENTS[this.dataset.idx].nama)">
+        <div class="t-name-inner">
+          <div class="t-avatar" style="background:${ac.bg};color:${ac.fg}">${getInitials(s.nama)}</div>
+          <span>${s.nama}</span>
+        </div>
+      </td>`;
+
+    for (let d = 1; d <= days; d++) {
+      const code = daily[d - 1] || '';
+      const dow  = (start + d - 1) % 7;
+      const wknd = WEEKEND.includes(dow) ? ' t-cell-weekend' : '';
+      if (code && COLORS[code]) {
+        html += `<td class="t-cell${wknd}" style="background:${COLORS[code].bg}" title="${d} ${DOW[dow]}: ${LABELS[code]}">
+          <span style="color:${COLORS[code].fg}">${code}</span></td>`;
+      } else if (code === '') {
+        /* beyond month end */
+        html += `<td class="t-cell${wknd}" style="background:var(--bg)"></td>`;
+      } else {
+        /* L (libur) or unknown */
+        const bg = COLORS[code] ? COLORS[code].bg : 'var(--surface2)';
+        const fg = COLORS[code] ? COLORS[code].fg : 'var(--text-dim)';
+        html += `<td class="t-cell${wknd}" style="background:${bg}" title="${d} ${DOW[dow]}: ${LABELS[code]||code}">
+          <span style="color:${fg};opacity:0.5">${code}</span></td>`;
+      }
+    }
+
+    ['H','T','S','I','A'].forEach(k => {
+      const val = md[k] || 0;
+      if (val > 0) {
+        html += `<td class="t-sum" style="color:${COLORS[k].fg};background:${COLORS[k].bg}">${val}</td>`;
+      } else {
+        html += `<td class="t-sum" style="color:var(--text-dim)">—</td>`;
+      }
+    });
+
+    html += `</tr>`;
+  });
+
+  html += `</tbody>`;
+  document.getElementById('attTable').innerHTML = html;
+}
+
+// ── SEARCH ────────────────────────────────────────────────────
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  const filtered = q ? STUDENTS.filter(s=>s.nama.toLowerCase().includes(q)) : STUDENTS;
+  renderCards(filtered);
+});
+
+// ── KEYBOARD ESC ──────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') closeModalDirect();
+});
+
+// ── INIT ──────────────────────────────────────────────────────
+renderCards(STUDENTS);
+</script>
+</body>
+</html>
